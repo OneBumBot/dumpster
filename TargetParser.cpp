@@ -62,21 +62,23 @@ void TargetParser::get_targets_pids(std::vector<Target>& targets) {
 }
 
 void TargetParser::dump_targets(const std::vector<Target>& targets) {
+
 #ifdef DEBUG
-    for (Target target: targets) {
-        if (!target.pids.empty()) {
-            spdlog::info("FOUND TARGET PROCESS!");
-            spdlog::info("Name: {}", target.proc_name);
-            spdlog::info("Source: {}", target.source);
-            spdlog::info("Regexes:");
-            for (std::string re: target.regexes) {
-                spdlog::info("Regex: {}", re);
-            }
-            spdlog::info("PIDs:");
-            for (pid_t pid: target.pids) {
-                spdlog::info("PID: {}", pid);
+        for (Target target: targets) {
+            if (!target.pids.empty()) {
+                spdlog::info("FOUND TARGET PROCESS!");
+                spdlog::info("Name: {}", target.proc_name);
+                spdlog::info("Source: {}", target.source);
+                spdlog::info("Regexes:");
+                for (std::string re: target.regexes) {
+                    spdlog::info("Regex: {}", re);
+                }
+                spdlog::info("PIDs:");
+                for (pid_t pid: target.pids) {
+                    spdlog::info("PID: {}", pid);
+                }
             }
         }
-    }
 #endif
 }
+

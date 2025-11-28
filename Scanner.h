@@ -21,6 +21,8 @@ struct MemoryRegion {
 class Scanner {
 
 private:
+    bool check_user_hash;
+
     std::vector<MemoryRegion> parse_maps(pid_t pid);
 
     std::optional<std::vector<char>> dump_region(pid_t pid, const MemoryRegion &region);
@@ -29,9 +31,13 @@ private:
 
     std::vector<User> users;
 
+
 public:
     void process_targets(std::vector<Target> &targets);
 
+    explicit Scanner(bool check_user_hash = false) {
+        this->check_user_hash = check_user_hash;
+    }
 };
 
 

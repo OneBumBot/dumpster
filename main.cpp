@@ -8,7 +8,8 @@ int main() {
     TargetParser tParser{};
     Scanner scanner{};
 
-    auto targets = tParser.init_default_targest();
+    std::vector<Target> targets {{".+", "[ALL PIDS]", {},
+                                  {}}};
     tParser.get_targets_pids(targets);
     tParser.dump_targets(targets);
     scanner.process_targets(targets);

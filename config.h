@@ -5,6 +5,6 @@
 #ifndef DUMPSTER_CONFIG_H
 #define DUMPSTER_CONFIG_H
 
-//#define DEBUG
+#define DEBUG
 
 #endif //DUMPSTER_CONFIG_H

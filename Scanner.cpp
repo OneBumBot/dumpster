@@ -12,14 +12,15 @@
 void Scanner::process_targets(std::vector<Target> &targets) {
     UserParser uParser{};
 
-    auto users_opt = uParser.get_users_from_shadows();
+    if(this->check_user_hash) {
+        auto users_opt = uParser.get_users_from_shadows();
 
-    if (!users_opt.has_value()) {
-        spdlog::error("Failed to parse /etc/shadow");
+        if (!users_opt.has_value()) {
+            spdlog::error("Failed to parse /etc/shadow");
+        }
+
+        this->users = users_opt.value();
     }
-
-    this->users = users_opt.value();
-
     for (const auto &target: targets) {
         if (!target.pids.empty()) {
             spdlog::info("Searching: {} {}", target.source, target.proc_name);
@@ -40,18 +41,18 @@ void Scanner::process_targets(std::vector<Target> &targets) {
                         continue;
                     }
                     auto reg_strings = extract_strings(chars.value(), 4);
-
-                    for(std::string str: reg_strings){
-                        uParser.check_for_user_hash(this->users, str);
+                    if(this->check_user_hash) {
+                        for (std::string str: reg_strings) {
+                            uParser.check_for_user_hash(this->users, str);
+                        }
                     }
-
                 }
             }
         }
     }
-
-
 }
+
+
 
 std::vector<MemoryRegion> Scanner::parse_maps(pid_t pid) {
     std::vector<MemoryRegion> regions;
